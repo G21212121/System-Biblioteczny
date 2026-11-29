@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC - 15 - Opłacenie należności</title>
+    <link rel="stylesheet" href="styles/general.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div><strong>📚 Bibliotheca</strong> <span>— Panel Czytelnika</span></div>
+    <div><span>Anna Nowak · Czytelnik · Karta: CZ-00412</span></div>
+</div>
+
+<!-- ==================== EKRAN 1: Lista nieopłaconych należności (Kroki 1–3) ==================== -->
+<div id="ekran-lista" class="container screen screen-default">
+    <div class="step-label"><b>Przepływ główny — Kroki 1–3:</b> Czytelnik przegląda nieopłacone należności i zaznacza pozycje do spłaty. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;" class="mb">
+        <h2>💳 Rozliczenia i opłaty</h2>
+        <span class="badge badge-red">KARTA ZABLOKOWANA (limit: 20,00 zł)</span>
+    </div>
+
+    <div class="alert alert-warning">
+        ⚠️ <b>Karta biblioteczna została zablokowana</b> z powodu przekroczenia dopuszczalnego progu zadłużenia (22,50 zł &gt; 20,00 zł). Ureguluj należności, aby odblokować możliwość wypożyczania i rezerwacji.
+    </div>
+
+    <div class="card mb">
+        <div class="card-header">
+            <span>📄 Nieopłacone należności (2)</span>
+            <span>Łączne zadłużenie: <b>22,50 zł</b></span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:40px;"><input type="checkbox" checked style="width:16px; height:16px;"></th>
+                    <th>ID opłaty</th>
+                    <th>Tytuł należności</th>
+                    <th>Powiązana transakcja</th>
+                    <th>Status</th>
+                    <th>Kwota</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox" checked style="width:16px; height:16px;"></td>
+                    <td><b>OPL-00891</b></td>
+                    <td>Kara za przetrzymanie egzemplarza (10 dni)</td>
+                    <td>Wypożyczenie #WYP-01120</td>
+                    <td><span class="badge badge-yellow">NIEOPŁACONA</span></td>
+                    <td><b>15,00 zł</b></td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" checked style="width:16px; height:16px;"></td>
+                    <td><b>OPL-00904</b></td>
+                    <td>Przedłużenie wypożyczenia (+7 dni)</td>
+                    <td>Wypożyczenie #WYP-01145</td>
+                    <td><span class="badge badge-yellow">NIEOPŁACONA</span></td>
+                    <td><b>7,50 zł</b></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="card-footer" style="justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; color:var(--gray);">Zaznaczono: <b>2 pozycje</b> · Do zapłaty: <b style="color:var(--text);">22,50 zł</b></span>
+            <button type="button" class="btn btn-primary">🔒 Przejdź do płatności online (22,50 zł)</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN 2: Bramka płatności (Kroki 4–6) ==================== -->
+<div id="ekran-bramka" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Kroki 4–6:</b> Przekierowanie do zewnętrznego Systemu Płatności (TLS 1.3 / HTTPS) i autoryzacja transakcji. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">🔐 Zewnętrzny System Płatności</h2>
+    <div class="alert alert-info">
+        🔒 Połączenie szyfrowane (TLS 1.3 / HTTPS) · Odbiorca: <b>Bibliotheca — System Biblioteczny</b> · Tytuł: <b>Spłata opłat OPL-00891, OPL-00904</b>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>Wybierz metodę płatności</span>
+            <span>Kwota: <b>22,50 zł</b></span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Metoda płatności <span class="req">*</span></label>
+                    <select>
+                        <option>BLIK (kod 6-cyfrowy)</option>
+                        <option>Karta płatnicza (Visa / Mastercard)</option>
+                        <option>Szybki przelew bankowy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kod BLIK <span class="req">*</span></label>
+                    <input type="text" placeholder="Wpisz 6 cyfr…" value="742 918">
+                </div>
+            </div>
+        </div>
+        <div class="card-footer" style="justify-content:space-between;">
+            <button type="button" class="btn btn-secondary">Anuluj i wróć do biblioteki</button>
+            <button type="button" class="btn btn-primary">✅ Autoryzuj płatność (22,50 zł)</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN 3: Potwierdzenie wpłaty (Kroki 7–9) ==================== -->
+<div id="ekran-potwierdzenie" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Kroki 7–9:</b> Zaksięgowanie wpłaty, przywrócenie aktywności karty i wysyłka potwierdzenia. <span style="float:right; opacity:0.8;">Reguły: SG-01, SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">✅ Płatność została zaksięgowana</h2>
+    <div class="alert alert-success">
+        ✅ <b>Potwierdzenie wpłaty wysłano (SMS / e-mail)</b> na adres anna.nowak@example.pl. Twoja karta biblioteczna (<b>CZ-00412</b>) ma ponownie status <b>AKTYWNA</b>.
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>📋 Podsumowanie transakcji</span>
+            <span class="badge badge-green">OPŁACONA</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>Opłacone pozycje</label><input disabled value="OPL-00891, OPL-00904"></div>
+                <div class="form-group"><label>Data płatności</label><input disabled value="2026-11-29"></div>
+                <div class="form-group"><label>Zapłacona kwota</label><input disabled value="22,50 zł"></div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group"><label>Pozostałe zadłużenie</label><input disabled value="0,00 zł"></div>
+                <div class="form-group"><label>Status karty bibliotecznej</label><input disabled value="AKTYWNA"></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-primary">← Wróć do panelu czytelnika</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt A: Częściowa spłata (utrzymanie blokady) ==================== -->
+<div id="ekran-czesciowa" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny A:</b> Częściowa spłata zadłużenia przy utrzymaniu blokady karty (BR_ACT_04). <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">💳 Częściowe rozliczenie należności</h2>
+    <div class="alert alert-success">
+        ✅ Zaksięgowano wpłatę w wysokości <b>7,50 zł</b> dla pozycji <b>OPL-00904</b>. Wysłano potwierdzenie na e-mail.
+    </div>
+    <div class="alert alert-warning">
+        ⚠️ <b>Karta biblioteczna pozostaje ZABLOKOWANA (BR_ACT_04).</b> Pozostałe nieuregulowane zadłużenie wynosi <b>25,00 zł</b> i nadal przekracza dopuszczalny limit (20,00 zł).
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>Stan konta po częściowej wpłacie</span>
+            <span class="badge badge-red">ZABLOKOWANA</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group"><label>Opłacono w tej transakcji</label><input disabled value="7,50 zł (OPL-00904)"></div>
+                <div class="form-group"><label>Pozostało do spłaty</label><input disabled value="25,00 zł (OPL-00891)"></div>
+                <div class="form-group"><label>Minimalna kwota do odblokowania</label><input disabled value="5,01 zł"></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Zamknij</button>
+            <button type="button" class="btn btn-primary">💳 Opłać pozostałe należności</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt B: Należność już opłacona ==================== -->
+<div id="ekran-juz-oplacona" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny B:</b> Próba opłacenia należności uregulowanej w międzyczasie (np. w placówce). <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-05, SG-06</span></div>
+
+    <h2 class="mb">💳 Rozliczenia i opłaty</h2>
+    <div class="alert alert-info">
+        ℹ️ <b>Wybrana należność (OPL-00891) została już wcześniej uregulowana</b> (status: OPŁACONA, data płatności: 2026-11-29). Przekierowanie do bramki płatniczej zostało wstrzymane, aby zapobiec podwójnej płatności.
+    </div>
+
+    <div class="card">
+        <div class="card-body" style="text-align:center; padding:32px;">
+            <div style="font-size:36px; margin-bottom:8px;">🎉</div>
+            <b>Brak innych nieopłaconych należności na koncie</b>
+            <p style="font-size:13px; color:var(--gray); margin:6px 0 16px;">Twoje saldo zadłużenia wynosi 0,00 zł.</p>
+            <button type="button" class="btn btn-primary">Odśwież listę opłat</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt C: Odrzucenie / anulowanie płatności ==================== -->
+<div id="ekran-odrzucenie" class="container screen">
+    <div class="step-label err"><b>Przepływ alternatywny C:</b> Odrzucenie autoryzacji lub anulowanie płatności przez czytelnika. <span style="float:right; opacity:0.8;">Reguły: SG-01 (--red), SG-02 (.err), SG-03, SG-05, SG-06</span></div>
+
+    <h2 class="mb">❌ Płatność nie została zrealizowana</h2>
+    <div class="alert alert-error">
+        ❌ <b>Transakcja odrzucona przez System Płatności</b> (nieprawidłowy kod autoryzacyjny lub anulowanie operacji przez użytkownika). Stan opłat oraz karty bibliotecznej pozostaje bez zmian.
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>Status nieuregulowanych pozycji</span>
+            <span class="badge badge-yellow">NIEOPŁACONA</span>
+        </div>
+        <div class="card-body">
+            <p style="font-size:13px; color:var(--gray);">Pozycje <b>OPL-00891</b> oraz <b>OPL-00904</b> (łącznie <b>22,50 zł</b>) nadal oczekują na opłacenie. Twoje konto nie zostało obciążone.</p>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Wróć do listy opłat</button>
+            <button type="button" class="btn btn-primary">🔄 Ponów próbę płatności</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt D: Błąd połączenia / Timeout ==================== -->
+<div id="ekran-timeout" class="container screen">
+    <div class="step-label err"><b>Przepływ alternatywny D:</b> Niedostępność zewnętrznego Systemu Płatności (błąd połączenia / timeout). <span style="float:right; opacity:0.8;">Reguły: SG-01 (--red), SG-02 (.err), SG-03, SG-05, SG-06</span></div>
+
+    <h2 class="mb">⚠️ Chwilowa niedostępność płatności online</h2>
+    <div class="alert alert-error">
+        ❌ <b>Przekroczono czas oczekiwania na odpowiedź Systemu Płatności.</b> Nie udało się nawiązać bezpiecznej sesji z operatorem płatności.
+    </div>
+    <div class="alert alert-info">
+        ℹ️ Zdarzenie zostało zarejestrowane, a stan Twoich opłat nie uległ zmianie. Możesz spróbować ponownie za kilka minut lub uregulować należność bezpośrednio w placówce bibliotecznej.
+    </div>
+
+    <div class="card">
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">← Powrót do panelu</button>
+            <button type="button" class="btn btn-primary">🔄 Spróbuj ponownie</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nawigacja prototypu -->
+<nav class="proto-nav">
+    <b style="font-size:11px; color:var(--gray); margin-right:4px;">Ekrany:</b>
+    <a href="#ekran-lista">1–3. Lista opłat</a>
+    <a href="#ekran-bramka">4–6. Bramka płatności</a>
+    <a href="#ekran-potwierdzenie">7–9. Potwierdzenie</a>
+    <span class="sep"></span>
+    <a href="#ekran-czesciowa">A. Częściowa</a>
+    <a href="#ekran-juz-oplacona">B. Już opłacona</a>
+    <a href="#ekran-odrzucenie">C. Odrzucona</a>
+    <a href="#ekran-timeout">D. Błąd połączenia</a>
+</nav>
+
+</body>
+</html>

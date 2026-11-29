@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC - 16 - Zarządzanie strukturą filii</title>
+    <link rel="stylesheet" href="styles/general.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div><strong>📚 Bibliotheca</strong> <span>— Panel Administracyjny</span></div>
+    <div><span>Marek Zieliński · Administrator systemu</span></div>
+</div>
+
+<!-- ==================== EKRAN 1: Wyszukiwanie filii (Krok 1) ==================== -->
+<div id="ekran-szukaj" class="container screen screen-default">
+    <div class="step-label"><b>Przepływ główny — Krok 1:</b> Administrator systemu otwiera moduł zarządzania strukturą filii i wprowadza kryteria wyszukiwania (Read). <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05</span></div>
+
+    <h2 class="mb">🏛️ Zarządzanie strukturą filii</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group">
+                    <label>Kryterium wyszukiwania</label>
+                    <select>
+                        <option>Miejscowość</option>
+                        <option>Nazwa filii</option>
+                        <option>ID filii</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex:2">
+                    <label>Fraza</label>
+                    <input type="text" placeholder="Wpisz miejscowość, nazwę lub ID filii…" value="Wrocław">
+                </div>
+                <div class="form-group" style="flex:0; align-self:flex-end;">
+                    <button type="button" class="btn btn-primary">🔍 Szukaj</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; color:var(--gray); padding:40px 0;">
+        <div style="font-size:36px; margin-bottom:8px;">🏛️</div>
+        Wprowadź kryteria wyszukiwania powyżej, aby wyświetlić ewidencję oddziałów<br>
+        <button type="button" class="btn btn-primary" style="margin-top:16px;">➕ Dodaj nową filię</button>
+    </div>
+</div>
+
+<!-- ==================== EKRAN 2: Wykaz oddziałów (Krok 2) ==================== -->
+<div id="ekran-lista" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Krok 2:</b> System wyświetla pasujące obiekty Filia wraz z danymi adresowymi, telefonem oraz liczbą pracowników i egzemplarzy. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-05, SG-06</span></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;" class="mb">
+        <h2>Wykaz filii: „Wrocław" (3)</h2>
+        <button type="button" class="btn btn-primary btn-sm">➕ Dodaj nową filię</button>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID filii</th>
+                    <th>Nazwa oddziału</th>
+                    <th>Adres (miejscowość, ulica, kod)</th>
+                    <th>Telefon</th>
+                    <th>Pracownicy</th>
+                    <th>Egzemplarze</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>FIL-001</b></td>
+                    <td><b>Filia Główna</b></td>
+                    <td>Wrocław, ul. Świdnicka 14, 50-068</td>
+                    <td>71 345 12 00</td>
+                    <td><span class="badge badge-blue">6</span></td>
+                    <td><span class="badge badge-green">1 420</span></td>
+                    <td>
+                        <button type="button" class="btn btn-secondary btn-sm">✏️ Edytuj</button>
+                        <button type="button" class="btn btn-secondary btn-sm">🗑️ Usuń</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>FIL-002</b></td>
+                    <td><b>Filia Północna</b></td>
+                    <td>Wrocław, ul. Trzebnicka 42, 50-231</td>
+                    <td>71 345 12 40</td>
+                    <td><span class="badge badge-blue">3</span></td>
+                    <td><span class="badge badge-green">680</span></td>
+                    <td>
+                        <button type="button" class="btn btn-secondary btn-sm">✏️ Edytuj</button>
+                        <button type="button" class="btn btn-secondary btn-sm">🗑️ Usuń</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>FIL-003</b></td>
+                    <td><b>Filia Zachodnia (Testowa)</b></td>
+                    <td>Wrocław, ul. Legnicka 88, 54-206</td>
+                    <td>71 345 12 99</td>
+                    <td><span class="badge badge-gray">0</span></td>
+                    <td><span class="badge badge-gray">0</span></td>
+                    <td>
+                        <button type="button" class="btn btn-secondary btn-sm">✏️ Edytuj</button>
+                        <button type="button" class="btn btn-danger btn-sm">🗑️ Usuń</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm">← Powrót do wyszukiwania</button>
+</div>
+
+<!-- ==================== EKRAN 3-5: Rejestracja nowej filii (Kroki 3–5) ==================== -->
+<div id="ekran-dodaj" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Kroki 3–5:</b> Administrator wprowadza dane nowej Filii oraz osadzonego typu danych Adres (Create). <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05</span></div>
+
+    <h2 class="mb">➕ Rejestracja nowej filii</h2>
+
+    <div class="card mb">
+        <div class="card-header">🏛️ Dane podstawowe placówki (encja Filia)</div>
+        <div class="card-body">
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group">
+                    <label>ID filii</label>
+                    <input disabled value="Generowane automatycznie (BR_STR_01)">
+                    <span class="hint">Unikalny identyfikator nadawany przy zapisie</span>
+                </div>
+                <div class="form-group" style="flex:2">
+                    <label>Nazwa oddziału <span class="req">*</span></label>
+                    <input type="text" placeholder="np. Filia Południowa" value="Filia Południowa">
+                </div>
+                <div class="form-group">
+                    <label>Nr telefonu <span class="req">*</span></label>
+                    <input type="text" placeholder="np. 71 345 12 55" value="71 345 12 55">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb">
+        <div class="card-header">📍 Dane adresowe (typ złożony Adres)</div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group" style="flex:2">
+                    <label>Miejscowość <span class="req">*</span></label>
+                    <input type="text" value="Wrocław">
+                </div>
+                <div class="form-group">
+                    <label>Kod pocztowy <span class="req">*</span></label>
+                    <input type="text" placeholder="00-000" value="53-332">
+                </div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group" style="flex:2">
+                    <label>Ulica <span class="req">*</span></label>
+                    <input type="text" value="ul. Powstańców Śląskich">
+                </div>
+                <div class="form-group">
+                    <label>Nr budynku <span class="req">*</span></label>
+                    <input type="text" value="112A">
+                </div>
+            </div>
+        </div>
+        <div class="card-footer" style="justify-content:space-between;">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">💾 Utwórz filię</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN 6: Potwierdzenie utworzenia filii (Krok 6) ==================== -->
+<div id="ekran-potwierdzenie" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Krok 6:</b> System nadaje idFilii (BR_STR_01), utrwala obiekt w bazie i wyświetla kartę nowego oddziału. <span style="float:right; opacity:0.8;">Reguły: SG-01, SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">✅ Nowa filia została utworzona</h2>
+    <div class="alert alert-success">
+        ✅ Placówka <b>Filia Południowa</b> została zarejestrowana w systemie pod identyfikatorem <b>FIL-004</b>.
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>🏛️ Karta oddziału · FIL-004</span>
+            <span class="badge badge-green">AKTYWNA W EWIDENCJI</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID filii</label><input disabled value="FIL-004"></div>
+                <div class="form-group" style="flex:2"><label>Nazwa filii</label><input disabled value="Filia Południowa"></div>
+                <div class="form-group"><label>Nr telefonu</label><input disabled value="71 345 12 55"></div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group" style="flex:2"><label>Adres placówki</label><input disabled value="ul. Powstańców Śląskich 112A, 53-332 Wrocław"></div>
+                <div class="form-group"><label>Przypisane zasoby</label><input disabled value="0 pracowników · 0 egzemplarzy"></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">➕ Dodaj kolejną filię</button>
+            <button type="button" class="btn btn-primary">📋 Wróć do wykazu filii</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt A: Edycja istniejącej filii (Update) ==================== -->
+<div id="ekran-edycja" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny A (Update):</b> Modyfikacja danych kontaktowych i adresowych istniejącej filii. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05</span></div>
+
+    <h2 class="mb">✏️ Edycja filii · FIL-002</h2>
+    <div class="card">
+        <div class="card-header">
+            <span>🏛️ Formularz aktualizacji danych placówki</span>
+            <span class="badge badge-blue">FIL-002</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID filii</label><input disabled value="FIL-002"></div>
+                <div class="form-group" style="flex:2"><label>Nazwa oddziału <span class="req">*</span></label><input value="Filia Północna"></div>
+                <div class="form-group"><label>Nr telefonu <span class="req">*</span></label><input value="71 345 12 45"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="flex:2"><label>Miejscowość <span class="req">*</span></label><input value="Wrocław"></div>
+                <div class="form-group"><label>Kod pocztowy <span class="req">*</span></label><input value="50-231"></div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group" style="flex:2"><label>Ulica <span class="req">*</span></label><input value="ul. Trzebnicka"></div>
+                <div class="form-group"><label>Nr budynku <span class="req">*</span></label><input value="44"></div>
+            </div>
+        </div>
+        <div class="card-footer" style="justify-content:space-between;">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">💾 Zapisz zmiany</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt B: Usunięcie nieużywanej filii (Delete) ==================== -->
+<div id="ekran-usuniecie" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny B (Delete):</b> Weryfikacja powiązań referencyjnych i trwałe usunięcie nieużywanej filii. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05 (danger), SG-06</span></div>
+
+    <h2 class="mb">🗑️ Usunięcie oddziału · FIL-003</h2>
+    <div class="alert alert-success">
+        ✅ <b>Weryfikacja integralności zakończona pomyślnie:</b> Brak przypisanych pracowników (BR_STR_06), regulaminów, egzemplarzy, aktywnych rezerwacji oraz transferów magazynowych.
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>🏛️ Potwierdzenie trwałego usunięcia placówki</span>
+            <span class="badge badge-gray">BRAK POWIĄZAŃ</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID filii</label><input disabled value="FIL-003"></div>
+                <div class="form-group" style="flex:2"><label>Nazwa filii</label><input disabled value="Filia Zachodnia (Testowa)"></div>
+                <div class="form-group"><label>Adres</label><input disabled value="ul. Legnicka 88, Wrocław"></div>
+            </div>
+            <div class="alert alert-warning" style="margin-bottom:0;">
+                ⚠️ <b>Uwaga:</b> Operacja jest nieodwracalna. Rekord filii zostanie trwale usunięty z bazy danych.
+            </div>
+        </div>
+        <div class="card-footer" style="justify-content:space-between;">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-danger">🗑️ Usuń filię trwale</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt C: Blokada usunięcia filii ==================== -->
+<div id="ekran-blokada" class="container screen">
+    <div class="step-label err"><b>Przepływ alternatywny C:</b> Odrzucenie usunięcia filii posiadającej przypisane zasoby lub personel (BR_STR_06). <span style="float:right; opacity:0.8;">Reguły: SG-01 (--red), SG-02 (.err), SG-03, SG-05, SG-06</span></div>
+
+    <h2 class="mb">🚫 Usunięcie filii zablokowane</h2>
+    <div class="alert alert-error">
+        ❌ <b>Nie można usunąć placówki Filia Główna (FIL-001).</b> Wykryto aktywne powiązania referencyjne uniemożliwiające wykreślenie oddziału z ewidencji:
+    </div>
+
+    <div class="card">
+        <div class="card-header"><span>Wykaz blokujących powiązań dla FIL-001</span></div>
+        <table>
+            <thead>
+                <tr><th>Typ powiązania</th><th>Liczba rekordów</th><th>Wymagane działanie przed usunięciem</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Pracownicy (Pracownik, BR_STR_06)</b></td>
+                    <td><span class="badge badge-red">6 osób</span></td>
+                    <td>Przenieś personel do innej filii w module zarządzania kontami</td>
+                </tr>
+                <tr>
+                    <td><b>Egzemplarze (filiaMacierzysta / aktualnaLokalizacja)</b></td>
+                    <td><span class="badge badge-red">1 420 wol.</span></td>
+                    <td>Zleć transfer magazynowy woluminów do innego oddziału</td>
+                </tr>
+                <tr>
+                    <td><b>Regulamin wypożyczeń (RegulaminWypozyczen)</b></td>
+                    <td><span class="badge badge-yellow">1 aktywny</span></td>
+                    <td>Zakończ obowiązywanie lokalnego regulaminu placówki</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">← Powrót do wykazu filii</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt D: Błąd walidacji / duplikat nazwy ==================== -->
+<div id="ekran-walidacja" class="container screen">
+    <div class="step-label err"><b>Przepływ alternatywny D:</b> Błąd walidacji danych lub wykryty duplikat nazwy filii w tej samej miejscowości. <span style="float:right; opacity:0.8;">Reguły: SG-01 (--red), SG-02 (.err), SG-03, SG-04 (.input-error), SG-05, SG-06</span></div>
+
+    <h2 class="mb">➕ Rejestracja nowej filii — błędy walidacji</h2>
+    <div class="alert alert-error">
+        ❌ <b>Zapis przerwany — wykryto 3 błędy w formularzu:</b><br>
+        • Nazwa oddziału — duplikat nazwy w miejscowości „Wrocław”<br>
+        • Nr telefonu — niepoprawny format numeru<br>
+        • Kod pocztowy — wymagany format XX-XXX
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group" style="flex:2">
+                    <label>Nazwa oddziału <span class="req">*</span></label>
+                    <input class="input-error" value="Filia Główna">
+                    <span class="error-msg">⚠ Filia o tej nazwie istnieje już we Wrocławiu</span>
+                </div>
+                <div class="form-group">
+                    <label>Nr telefonu <span class="req">*</span></label>
+                    <input class="input-error" value="123-abc">
+                    <span class="error-msg">⚠ Niepoprawny format numeru telefonu</span>
+                </div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group" style="flex:2">
+                    <label>Miejscowość <span class="req">*</span></label>
+                    <input value="Wrocław">
+                </div>
+                <div class="form-group">
+                    <label>Kod pocztowy <span class="req">*</span></label>
+                    <input class="input-error" value="53332">
+                    <span class="error-msg">⚠ Wymagany format: 00-000</span>
+                </div>
+                <div class="form-group" style="flex:2">
+                    <label>Ulica i nr budynku <span class="req">*</span></label>
+                    <input value="ul. Powstańców Śląskich 112A">
+                </div>
+            </div>
+        </div>
+        <div class="card-footer" style="justify-content:space-between;">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">✏️ Popraw dane</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nawigacja prototypu -->
+<nav class="proto-nav">
+    <b style="font-size:11px; color:var(--gray); margin-right:4px;">Ekrany:</b>
+    <a href="#ekran-szukaj">1. Szukaj</a>
+    <a href="#ekran-lista">2. Wykaz</a>
+    <a href="#ekran-dodaj">3–5. Dodaj</a>
+    <a href="#ekran-potwierdzenie">6. OK</a>
+    <span class="sep"></span>
+    <a href="#ekran-edycja">A. Edycja</a>
+    <a href="#ekran-usuniecie">B. Usunięcie</a>
+    <a href="#ekran-blokada">C. Blokada</a>
+    <a href="#ekran-walidacja">D. Walidacja</a>
+</nav>
+
+</body>
+</html>
