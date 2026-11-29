@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przewodnik Stylu UI — Bibliotheca</title>
+    <link rel="stylesheet" href="../styles/general.css">
+    <style>
+        .sg-container { max-width: 1120px; margin: 16px auto; padding: 0 16px 32px; }
+        .sg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .sg-rule { font-size: 12px; color: var(--gray); margin-bottom: 10px; }
+        .sg-rule b { color: var(--blue-dark); }
+        .sg-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+        .sg-swatch { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 11px; background: var(--white); }
+        .sg-dot { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); }
+        .sg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        @media (max-width: 820px) { .sg-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div><strong>📚 Bibliotheca</strong> <span>— Przewodnik Stylu UI</span></div>
+    <div><span>Autorzy: Tomasz Gasiński, Vlasyslav Nikonenko · Projektowanie Oprogramowania</span></div>
+</div>
+
+<div class="sg-container">
+    <div class="sg-grid">
+
+        <!-- SG-01: Kolory -->
+        <div class="card">
+            <div class="card-header"><span>SG-01 · Paleta kolorów</span></div>
+            <div class="card-body">
+                <p class="sg-rule"><b>Reguła:</b> Kolory definiowane są w <code>:root</code>. Granat oznacza nawigację, niebieski akcję główną, a zielony/żółty/czerwony stany semantyczne.</p>
+                <div class="sg-swatches">
+                    <div class="sg-swatch"><span class="sg-dot" style="background:var(--blue-dark)"></span><code>--blue-dark</code> #1E3A5F</div>
+                    <div class="sg-swatch"><span class="sg-dot" style="background:var(--blue)"></span><code>--blue</code> #2563EB</div>
+                    <div class="sg-swatch"><span class="sg-dot" style="background:var(--green)"></span><code>--green</code> #059669</div>
+                    <div class="sg-swatch"><span class="sg-dot" style="background:var(--yellow)"></span><code>--yellow</code> #D97706</div>
+                    <div class="sg-swatch"><span class="sg-dot" style="background:var(--red)"></span><code>--red</code> #DC2626</div>
+                    <div class="sg-swatch"><span class="sg-dot" style="background:var(--gray-light)"></span><code>--gray-light</code> #F3F4F6</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SG-02: Typografia i paski kontekstu -->
+        <div class="card">
+            <div class="card-header"><span>SG-02 · Typografia i paski kontekstu przepływu</span></div>
+            <div class="card-body">
+                <p class="sg-rule"><b>Reguła:</b> Font <code>Segoe UI, 14px</code> (tabele/etykiety 12–13px). Pasek <code>.step-label</code> koduje typ przepływu kolorem:</p>
+                <div class="step-label" style="margin-bottom:6px;">Niebieski — krok przepływu głównego</div>
+                <div class="step-label alt" style="margin-bottom:6px;">Fioletowy (<code>.alt</code>) — wątek alternatywny</div>
+                <div class="step-label err" style="margin-bottom:0;">Czerwony (<code>.err</code>) — błąd lub blokada</div>
+            </div>
+        </div>
+
+        <!-- SG-03: Layout, Karty i Tabele -->
+        <div class="card">
+            <div class="card-header"><span>SG-03 · Układ, karty i tabele</span></div>
+            <div class="card-body">
+                <p class="sg-rule"><b>Reguła:</b> Kontener centralny <code>max-width: 960px</code>. Treść grupowana w białych kartach (<code>.card</code>, zaokrąglenie 8px) z nagłówkiem i stopką akcji. Tabele wyróżniają wiersz po najechaniu (<code>--blue-light</code>).</p>
+                <table>
+                    <thead><tr><th>ID</th><th>Pozycja</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td><b>EGZ-00147</b></td><td>Programowanie w języku Java</td><td><span class="badge badge-green">DOSTĘPNY</span></td></tr>
+                        <tr><td><b>EGZ-00148</b></td><td>Programowanie w języku Java</td><td><span class="badge badge-yellow">WYPOŻYCZONY</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SG-04: Formularze i walidacja -->
+        <div class="card">
+            <div class="card-header"><span>SG-04 · Formularze i walidacja</span></div>
+            <div class="card-body">
+                <p class="sg-rule"><b>Reguła:</b> Pola o wysokości <code>36px</code>. Wymagane oznaczone czerwoną gwiazdką (<code>*</code>). Pola tylko do odczytu mają szare tło (<code>disabled</code>). Błędy walidacji otrzymują klasę <code>.input-error</code> i komunikat <code>.error-msg</code>.</p>
+                <div class="form-row" style="margin-bottom:0;">
+                    <div class="form-group">
+                        <label>Pole z błędem <span class="req">*</span></label>
+                        <input class="input-error" value="-5">
+                        <span class="error-msg">⚠ Wartość musi być &gt; 0</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Pole systemowe</label>
+                        <input disabled value="EGZ-00147">
+                        <span class="hint">Generowane automatycznie</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SG-05: Przyciski -->
+        <div class="card">
+            <div class="card-header"><span>SG-05 · Przyciski i hierarchia akcji</span></div>
+            <div class="card-body">
+                <p class="sg-rule"><b>Reguła:</b> Maksymalnie jeden przycisk główny (<code>.btn-primary</code>) na ekran. Nawigacja wstecz i anulowanie to <code>.btn-secondary</code>. Akcje nieodwracalne (np. usunięcie, wycofanie) używają <code>.btn-danger</code>.</p>
+                <div class="sg-row">
+                    <span class="btn btn-primary">Główna akcja</span>
+                    <span class="btn btn-secondary">Anuluj / Powrót</span>
+                    <span class="btn btn-success">Zapis pomocniczy</span>
+                    <span class="btn btn-danger">Wycofaj / Usuń</span>
+                    <span class="btn btn-secondary btn-sm">Mały (.btn-sm)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SG-06: Odznaki i Alerty -->
+        <div class="card">
+            <div class="card-header"><span>SG-06 · Odznaki statusów i alerty</span></div>
+            <div class="card-body">
+                <p class="sg-rule"><b>Reguła:</b> Statusy egzemplarza mają stałe kolory i tekst opisowy. Alerty sygnalizują wynik operacji, kontekst, reguły integralności lub błędy.</p>
+                <div class="sg-row" style="margin-bottom:10px;">
+                    <span class="badge badge-green">DOSTĘPNY</span>
+                    <span class="badge badge-blue">W CZYTELNI</span>
+                    <span class="badge badge-yellow">WYPOŻYCZONY</span>
+                    <span class="badge badge-gray">WYCOFANY</span>
+                    <span class="badge badge-red">BŁĄD</span>
+                </div>
+                <div class="alert alert-success" style="margin-bottom:6px; padding:8px 12px;">✅ Potwierdzenie zakończenia operacji</div>
+                <div class="alert alert-warning" style="margin-bottom:6px; padding:8px 12px;">⚠️ Ostrzeżenie lub informacja o ograniczeniu</div>
+                <div class="alert alert-error" style="margin-bottom:0; padding:8px 12px;">❌ Błąd walidacji lub blokada operacji</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
