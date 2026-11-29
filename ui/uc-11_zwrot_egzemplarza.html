@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC - 11 - Przyjęcie zwrotu egzemplarza</title>
+    <link rel="stylesheet" href="styles/general.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div><strong>📚 Bibliotheca</strong> <span>— System Biblioteczny</span></div>
+    <div><span>Jan Kowalski · Bibliotekarz · Filia Główna</span></div>
+</div>
+
+<!-- ==================== EKRAN 1: Skanowanie / wpisanie ID (Krok 1) ==================== -->
+<div id="ekran-skan" class="container screen screen-default">
+    <div class="step-label"><b>Przepływ główny — Krok 1:</b> Bibliotekarz otwiera formularz zwrotu i wprowadza ID egzemplarza. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05</span></div>
+
+    <h2 class="mb">📥 Przyjęcie zwrotu egzemplarza</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group">
+                    <label>ID egzemplarza <span class="req">*</span></label>
+                    <input type="text" placeholder="Wpisz lub zeskanuj ID egzemplarza, np. EGZ-00148…" value="EGZ-00148">
+                </div>
+                <div class="form-group" style="flex:0; align-self:flex-end;">
+                    <button type="button" class="btn btn-primary">🔍 Szukaj</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; color:var(--gray); padding:40px 0;">
+        <div style="font-size:36px; margin-bottom:8px;">📥</div>
+        Wpisz lub zeskanuj kod zwracanego egzemplarza, aby pobrać dane aktywnego wypożyczenia.
+    </div>
+</div>
+
+<!-- ==================== EKRAN 2: Weryfikacja wypożyczenia i stanu (Kroki 2–3) ==================== -->
+<div id="ekran-weryfikacja" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Kroki 2–3:</b> System wyświetla dane wypożyczenia; Bibliotekarz ocenia stan fizyczny woluminu. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">📥 Weryfikacja zwrotu · EGZ-00148</h2>
+
+    <div class="card mb">
+        <div class="card-header">
+            <span>📖 Dane egzemplarza i aktywnego wypożyczenia</span>
+            <span class="badge badge-yellow">TRWAJĄCA</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID egzemplarza</label><input disabled value="EGZ-00148"></div>
+                <div class="form-group" style="flex:2"><label>Tytuł książki</label><input disabled value="Programowanie w języku Java"></div>
+                <div class="form-group"><label>Filia macierzysta</label><input disabled value="Filia Północna"></div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group"><label>Czytelnik</label><input disabled value="Anna Nowak (CZ-00412)"></div>
+                <div class="form-group"><label>Planowana data zwrotu</label><input disabled value="2026-12-05"></div>
+                <div class="form-group"><label>Przesyłka zwrotna</label><input disabled value="Brak (zwrot osobisty)"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><span>🔍 Ocena stanu fizycznego woluminu</span></div>
+        <div class="card-body">
+            <p style="font-size:13px; color:var(--gray);">Zweryfikuj kompletność stron, stan okładki oraz brak uszkodzeń przed zatwierdzeniem przyjęcia egzemplarza.</p>
+        </div>
+        <div class="card-footer" style="justify-content:space-between;">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary">⚠️ Zgłoś uszkodzenie</button>
+                <button type="button" class="btn btn-primary">✅ Zatwierdź zwrot</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN 3: Podsumowanie zwrotu (Kroki 4–6) ==================== -->
+<div id="ekran-podsumowanie" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Kroki 4–6:</b> System zamyka wypożyczenie, ustawia status DOSTĘPNY i wysyła powiadomienie. <span style="float:right; opacity:0.8;">Reguły: SG-01, SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">✅ Zwrot został przyjęty</h2>
+    <div class="alert alert-success">
+        ✅ <b>Wysłano potwierdzenie zwrotu (SMS / e-mail)</b> do czytelnika Anna Nowak (anna.nowak@example.pl).
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>📋 Podsumowanie operacji</span>
+            <span class="badge badge-green">ZAKOŃCZONA</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID egzemplarza</label><input disabled value="EGZ-00148"></div>
+                <div class="form-group"><label>Data zwrotu</label><input disabled value="2026-11-29"></div>
+                <div class="form-group"><label>Status wypożyczenia</label><input disabled value="ZAKONCZONA"></div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group"><label>Aktualna lokalizacja</label><input disabled value="Filia Główna"></div>
+                <div class="form-group"><label>Nowy status egzemplarza</label><input disabled value="DOSTĘPNY"></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-primary">📥 Przyjmij kolejny zwrot</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt A: Wykrycie uszkodzenia ==================== -->
+<div id="ekran-uszkodzenie" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny A:</b> Rejestracja zgłoszenia problemu z uszkodzonym egzemplarzem. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">⚠️ Zgłoszenie problemu z egzemplarzem</h2>
+    <div class="card">
+        <div class="card-header">
+            <span>🛠️ Szczegóły usterki</span>
+            <span class="badge badge-red">OTWARTE</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID egzemplarza</label><input disabled value="EGZ-00148"></div>
+                <div class="form-group"><label>Zgłaszający bibliotekarz</label><input disabled value="Jan Kowalski"></div>
+                <div class="form-group"><label>Data zgłoszenia</label><input disabled value="2026-11-29"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Opis uszkodzenia <span class="req">*</span></label><input type="text" value="Zalana okładka"></div>
+            </div>
+            <div class="alert alert-warning" style="margin-bottom:0;">
+                ⚠️ <b>Uwaga:</b> Przydzielenie egzemplarza do kolejki rezerwacji zostaje wstrzymane do czasu rozstrzygnięcia zgłoszenia przez Kierownika.
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-danger">⚠️ Zapisz zgłoszenie i zamknij wypożyczenie</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt B: Przekroczenie terminu / Opłata ==================== -->
+<div id="ekran-oplata" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny B:</b> Wykrycie opóźnienia zwrotu i naliczenie opłaty regulaminowej. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">💳 Naliczenie opłaty za opóźnienie</h2>
+    <div class="alert alert-warning">
+        ⚠️ <b>Przekroczono termin zwrotu o 7 dni.</b> Naliczono opłatę na podstawie obowiązującego regulaminu wypożyczeń.
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>📄 Dane naliczonej należności</span>
+            <span class="badge badge-yellow">NIEOPŁACONA</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>Czytelnik</label><input disabled value="Anna Nowak (CZ-00412)"></div>
+                <div class="form-group"><label>Planowana data zwrotu</label><input disabled value="2026-11-22"></div>
+                <div class="form-group"><label>Data zwrotu</label><input disabled value="2026-11-29"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Stawka dzienna</label><input disabled value="1,50 zł / dzień"></div>
+                <div class="form-group"><label>Liczba dni opóźnienia</label><input disabled value="7 dni"></div>
+                <div class="form-group"><label>Kwota do zapłaty</label><input disabled value="10,50 zł"></div>
+            </div>
+            <div class="alert alert-info" style="margin-bottom:0;">
+                ℹ️ Opłatę można uregulować od razu przy stanowisku lub później przez konto czytelnika.
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Zapisz jako nieopłaconą</button>
+            <button type="button" class="btn btn-primary">💳 Przyjmij wpłatę stacjonarną</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt C: Alokacja do rezerwacji ==================== -->
+<div id="ekran-rezerwacja" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny C:</b> Przypisanie zwróconego egzemplarza do pierwszej oczekującej rezerwacji. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">📋 Alokacja do kolejki rezerwacji</h2>
+    <div class="alert alert-success">
+        ✅ <b>Zwrot przyjęty i wysłano powiadomienia.</b> Poinformowano zwracającego oraz oczekującego czytelnika o gotowości woluminu do odbioru.
+    </div>
+    <div class="alert alert-info">
+        📌 <b>Instrukcja:</b> Odłóż egzemplarz <b>EGZ-00148</b> na półkę rezerwacji (status zmieniony na <b>ZAREZERWOWANY</b>).
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>🔒 Zablokowany wolumin dla rezerwacji</span>
+            <span class="badge badge-blue">GOTOWA DO ODBIORU</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group"><label>Oczekujący czytelnik</label><input disabled value="default_name (CZ-00024)"></div>
+                <div class="form-group"><label>Status egzemplarza</label><input disabled value="ZAREZERWOWANY"></div>
+                <div class="form-group"><label>Wygasa</label><input disabled value="2026-12-03"></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-primary">📥 Przyjmij kolejny zwrot</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt D: Przesyłka zwrotna ==================== -->
+<div id="ekran-dostawa" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny D:</b> Przyjęcie i potwierdzenie odbioru przesyłki zwrotnej przed oceną egzemplarza. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">📦 Odbiór przesyłki zwrotnej</h2>
+    <div class="card">
+        <div class="card-header">
+            <span>🚚 Dane powiązanej dostawy</span>
+            <span class="badge badge-yellow">W DRODZE</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID egzemplarza</label><input disabled value="EGZ-00148"></div>
+                <div class="form-group"><label>Kierunek dostawy</label><input disabled value="DO_BIBLIOTEKI"></div>
+                <div class="form-group"><label>Rodzaj dostawy</label><input disabled value="Paczkomat"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="flex:2"><label>Adres / kod punktu odbioru</label><input disabled value="Punkt XYZ-123 (ul. xyz)"></div>
+                <div class="form-group"><label>Status dostawy</label><input disabled value="W_DRODZE"></div>
+            </div>
+            <div class="alert alert-info" style="margin-bottom:0;">
+                ℹ️ Potwierdź odbiór przesyłki, aby zmienić jej status na <b>DOSTARCZONA</b> i przejść do sprawdzenia stanu egzemplarza.
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">📦 Potwierdź odbiór paczki</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt E: Błąd identyfikatora / brak wypożyczenia ==================== -->
+<div id="ekran-blad" class="container screen">
+    <div class="step-label err"><b>Przepływ alternatywny E:</b> Nieprawidłowy identyfikator lub brak aktywnego wypożyczenia. <span style="float:right; opacity:0.8;">Reguły: SG-01 (--red), SG-02 (.err), SG-03, SG-04 (.input-error), SG-05, SG-06</span></div>
+
+    <h2 class="mb">📥 Przyjęcie zwrotu egzemplarza</h2>
+    <div class="alert alert-error">
+        ❌ <b>Nie można przyjąć zwrotu.</b> Egzemplarz <b>EGZ-00147</b> ma obecnie status <b>DOSTĘPNY</b> i nie posiada aktywnego wypożyczenia.
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group">
+                    <label>ID egzemplarza <span class="req">*</span></label>
+                    <input type="text" class="input-error" value="EGZ-00147">
+                    <span class="error-msg">⚠ Brak aktywnego wypożyczenia (aktualny status: DOSTĘPNY)</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">🔍 Sprawdź ponownie</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nawigacja prototypu -->
+<nav class="proto-nav">
+    <b style="font-size:11px; color:var(--gray); margin-right:4px;">Ekrany:</b>
+    <a href="#ekran-skan">1. Skanuj ID</a>
+    <a href="#ekran-weryfikacja">2–3. Weryfikacja</a>
+    <a href="#ekran-podsumowanie">4–6. Podsumowanie</a>
+    <span class="sep"></span>
+    <a href="#ekran-uszkodzenie">A</a>
+    <a href="#ekran-oplata">B</a>
+    <a href="#ekran-rezerwacja">C</a>
+    <a href="#ekran-dostawa">D</a>
+    <a href="#ekran-blad">E</a>
+</nav>
+
+</body>
+</html>
