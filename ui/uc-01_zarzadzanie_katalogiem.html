@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC - 01 - Zarządzanie katalogiem i księgozbiorem</title>
+    <link rel="stylesheet" href="styles/general.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div><strong>📚 Bibliotheca</strong> <span>— System Biblioteczny</span></div>
+    <div><span>Jan Kowalski · Kierownik · Filia Główna</span></div>
+</div>
+
+<!-- ==================== EKRAN 1: Wyszukiwanie (Krok 1) ==================== -->
+<div id="ekran-szukaj" class="container screen screen-default">
+    <div class="step-label"><b>Przepływ główny — Krok 1:</b> Kierownik wprowadza kryteria wyszukiwania. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05</span></div>
+
+    <h2 class="mb">🔍 Wyszukaj w katalogu</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Kryterium</label>
+                    <select>
+                        <option>Tytuł</option>
+                        <option>Nr ISBN</option>
+                        <option>Nazwisko autora</option>
+                        <option>ID egzemplarza</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex:2">
+                    <label>Fraza</label>
+                    <input type="text" placeholder="Wpisz tytuł, ISBN, nazwisko autora…" value="Programowanie">
+                </div>
+                <div class="form-group" style="flex:0; align-self:flex-end;">
+                    <button type="button" class="btn btn-primary">Szukaj</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="text-align:center; color:var(--gray); padding:40px 0;">
+        <div style="font-size:36px; margin-bottom:8px;">📚</div>
+        Wprowadź kryteria wyszukiwania powyżej<br>
+        <button type="button" class="btn btn-primary" style="margin-top:16px;">➕ Dodaj nową książkę</button>
+    </div>
+</div>
+
+<!-- ==================== EKRAN 2: Wyniki (Krok 2) ==================== -->
+<div id="ekran-wyniki" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Krok 2:</b> System wyświetla pasujące Książki z Autorami i Egzemplarzami. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-05, SG-06</span></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;" class="mb">
+        <h2>Wyniki: „Programowanie" (2)</h2>
+        <button type="button" class="btn btn-primary btn-sm">➕ Dodaj nową książkę</button>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Tytuł</th><th>ISBN</th><th>Autor(zy)</th><th>Wydawnictwo</th><th>Egz.</th><th>Akcje</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Programowanie w języku Java</b></td>
+                    <td>978-83-283-3123-6</td>
+                    <td>Jan Kowalski</td>
+                    <td>Helion</td>
+                    <td><span class="badge badge-green">3</span></td>
+                    <td>
+                        <button type="button" class="btn btn-secondary btn-sm">Szczegóły</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Programowanie obiektowe w C++</b></td>
+                    <td>978-83-01-19845-2</td>
+                    <td>Anna Nowak</td>
+                    <td>PWN</td>
+                    <td><span class="badge badge-yellow">1</span></td>
+                    <td><button type="button" class="btn btn-secondary btn-sm">Szczegóły</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm">← Powrót</button>
+</div>
+
+<!-- ==================== EKRAN 2b: Szczegóły książki ==================== -->
+<div id="ekran-szczegoly" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Krok 2 (szczegóły):</b> Karta katalogowa książki wraz z listą egzemplarzy. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">📖 Programowanie w języku Java</h2>
+
+    <div class="card mb">
+        <div class="card-header">Dane bibliograficzne</div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ISBN</label><input disabled value="978-83-283-3123-6"></div>
+                <div class="form-group"><label>Wydawnictwo</label><input disabled value="Helion"></div>
+                <div class="form-group"><label>Strony</label><input disabled value="482"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Autor(zy)</label><input disabled value="Jan Kowalski"></div>
+                <div class="form-group"><label>Data wydania</label><input disabled value="2021-03-15"></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary btn-sm">✏️ Edytuj książkę</button>
+            <button type="button" class="btn btn-primary btn-sm">📦+ Dodaj egzemplarz</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>Egzemplarze (3)</span>
+        </div>
+        <table>
+            <thead><tr><th>ID egz.</th><th>Język</th><th>Filia</th><th>Status</th><th>Akcje</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><b>EGZ-00147</b></td><td>polski</td><td>Filia Główna</td>
+                    <td><span class="badge badge-green">DOSTĘPNY</span></td>
+                    <td><button type="button" class="btn btn-secondary btn-sm">Wycofaj</button></td>
+                </tr>
+                <tr>
+                    <td><b>EGZ-00148</b></td><td>polski</td><td>Filia Północna</td>
+                    <td><span class="badge badge-yellow">WYPOŻYCZONY</span></td>
+                    <td><button type="button" class="btn btn-secondary btn-sm">Wycofaj</button></td>
+                </tr>
+                <tr>
+                    <td><b>EGZ-00203</b></td><td>angielski</td><td>Filia Główna</td>
+                    <td><span class="badge badge-blue">W CZYTELNI</span></td>
+                    <td><button type="button" class="btn btn-secondary btn-sm">Wycofaj</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm">← Powrót do wyników</button>
+</div>
+
+<!-- ==================== EKRAN 3-4: Dodaj książkę (Kroki 3–4 + Alt. A) ==================== -->
+<div id="ekran-dodaj" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Kroki 3–4:</b> Dane nowej Książki, wybór Autora oraz pierwszy Egzemplarz. <span style="float:right; opacity:0.8;">Reguły: SG-02, SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">➕ Dodaj nową książkę</h2>
+
+    <div class="card mb">
+        <div class="card-header">📖 Dane książki</div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>Nr ISBN <span class="req">*</span></label><input placeholder="978-83-..."></div>
+                <div class="form-group" style="flex:2"><label>Tytuł <span class="req">*</span></label><input placeholder="Pełny tytuł"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Liczba stron <span class="req">*</span></label><input type="number" min="1"></div>
+                <div class="form-group"><label>Wydawnictwo <span class="req">*</span></label><input></div>
+                <div class="form-group"><label>Data wydania <span class="req">*</span></label><input type="date"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb">
+        <div class="card-header">👤 Autor</div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group" style="flex:2"><label>Wyszukaj autora <span class="req">*</span></label><input placeholder="Zacznij wpisywać…" value="Jan Kowalski"></div>
+                <div class="form-group" style="flex:0; align-self:flex-end;"><button type="button" class="btn btn-secondary">Wybierz</button></div>
+            </div>
+            <div class="alert alert-success" style="margin-top:12px;">✅ <b>Jan Kowalski</b> (AUT-00042) — wybrany</div>
+            <div style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; color:var(--gray);">
+                <span>Brak autora w bazie systemu?</span>
+                <button type="button" class="btn btn-secondary btn-sm">👤+ Zarejestruj nowego autora</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb">
+        <div class="card-header">📦 Pierwszy egzemplarz</div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>Język <span class="req">*</span></label>
+                    <select><option>polski</option><option>angielski</option></select>
+                </div>
+                <div class="form-group"><label>Data zakupu <span class="req">*</span></label><input type="date" value="2026-11-29"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Filia macierzysta <span class="req">*</span></label>
+                    <select><option>Filia Główna</option><option>Filia Północna</option></select>
+                    <span class="hint">Aktualna lokalizacja zostanie ustawiona automatycznie na wybraną filię</span>
+                </div>
+                <div class="form-group"><label>Status <span class="req">*</span></label>
+                    <select><option>DOSTĘPNY</option><option>W_CZYTELNI</option></select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-footer" style="justify-content:space-between;">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">💾 Zapisz</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt A: Nowy autor ==================== -->
+<div id="ekran-nowy-autor" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny A:</b> Rejestracja nowego autora podczas dodawania książki. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05</span></div>
+
+    <h2 class="mb">👤 Zarejestruj nowego autora</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>Imię <span class="req">*</span></label><input></div>
+                <div class="form-group"><label>Nazwisko <span class="req">*</span></label><input></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Data urodzenia <span class="req">*</span></label><input type="date"></div>
+                <div class="form-group"><label>Narodowość</label><input placeholder="opcjonalne"></div>
+                <div class="form-group"><label>Data śmierci</label><input type="date"><span class="hint">opcjonalne</span></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-success">✅ Zapisz i wróć</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt B: Dodaj egzemplarz ==================== -->
+<div id="ekran-dodaj-egz" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny B:</b> Dodanie kolejnego egzemplarza do istniejącej książki. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">📦 Dodaj egzemplarz</h2>
+    <div class="alert alert-info">📖 <b>Programowanie w języku Java</b> — ISBN: 978-83-283-3123-6 · Aktualne egz.: 3</div>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>Język <span class="req">*</span></label><select><option>polski</option><option>angielski</option></select></div>
+                <div class="form-group"><label>Data zakupu <span class="req">*</span></label><input type="date" value="2026-11-29"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Filia macierzysta <span class="req">*</span></label><select><option>Filia Główna</option><option>Filia Północna</option></select></div>
+                <div class="form-group"><label>Status <span class="req">*</span></label><select><option>DOSTĘPNY</option><option>W_CZYTELNI</option></select></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">💾 Zapisz</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt C: Edycja ==================== -->
+<div id="ekran-edycja" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny C:</b> Edycja danych istniejącego rekordu katalogowego. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04, SG-05, SG-06</span></div>
+
+    <h2 class="mb">✏️ Edytuj: Programowanie w języku Java</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>Nr ISBN <span class="req">*</span></label><input value="978-83-283-3123-6"></div>
+                <div class="form-group" style="flex:2"><label>Tytuł <span class="req">*</span></label><input value="Programowanie w języku Java"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Liczba stron</label><input type="number" value="482"></div>
+                <div class="form-group"><label>Wydawnictwo</label><input value="Helion"></div>
+                <div class="form-group"><label>Data wydania</label><input type="date" value="2021-03-15"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Przypisany autor <span class="req">*</span></label><input disabled value="Jan Kowalski (jedyny autor — usunięcie zablokowane)"></div>
+            </div>
+            <div class="alert alert-warning" style="margin-top:12px;">⚠️ <b>Uwaga:</b> Nie można usunąć ostatniego autora przypisanego do książki.</div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">💾 Zapisz zmiany</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt D: Wycofanie ==================== -->
+<div id="ekran-wycofanie" class="container screen">
+    <div class="step-label alt"><b>Przepływ alternatywny D:</b> Wycofanie zniszczonego lub nieaktualnego egzemplarza z obiegu. <span style="float:right; opacity:0.8;">Reguły: SG-02 (.alt), SG-03, SG-04 (disabled), SG-05 (danger), SG-06</span></div>
+
+    <h2 class="mb">🔒 Wycofanie egzemplarza EGZ-00147</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>ID</label><input disabled value="EGZ-00147"></div>
+                <div class="form-group"><label>Status</label><input disabled value="DOSTĘPNY"></div>
+                <div class="form-group"><label>Historia</label><input disabled value="2 wypożyczenia (zakończone)"></div>
+            </div>
+            <div class="alert alert-warning" style="margin-top:12px;">
+                ⚠️ Egzemplarz posiada historię transakcji — możliwe jedynie <b>wycofanie logiczne</b> (status → WYCOFANY). Trwałe usunięcie dostępne tylko dla wpisów bez powiązań.
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-danger">🔒 Wycofaj z obiegu</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN Alt E: Blokada ==================== -->
+<div id="ekran-blokada" class="container screen">
+    <div class="step-label err"><b>Przepływ alternatywny E:</b> Odrzucenie wycofania egzemplarza powiązanego z aktywnym procesem. <span style="float:right; opacity:0.8;">Reguły: SG-01 (--red), SG-02 (.err), SG-05, SG-06</span></div>
+
+    <h2 class="mb">🚫 Operacja zablokowana</h2>
+    <div class="alert alert-error">
+        ❌ <b>Wycofanie EGZ-00148 niemożliwe.</b><br>
+        Egzemplarz jest aktualnie wypożyczony (status: TRWAJĄCA, czytelnik: 'default_reader_name', termin zwrotu: 2026-12-15). Poczekaj na zakończenie procesu.
+    </div>
+    <button type="button" class="btn btn-secondary">← Powrót do karty książki</button>
+</div>
+
+<!-- ==================== EKRAN Alt F: Błąd walidacji ==================== -->
+<div id="ekran-walidacja" class="container screen">
+    <div class="step-label err"><b>Przepływ alternatywny F:</b> Błąd walidacji formularza lub wykryty duplikat nr ISBN. <span style="float:right; opacity:0.8;">Reguły: SG-01 (--red), SG-02 (.err), SG-03, SG-04 (.input-error), SG-05, SG-06</span></div>
+
+    <h2 class="mb">➕ Dodaj nową książkę — błędy</h2>
+    <div class="alert alert-error">❌ <b>Zapis przerwany — znaleziono 3 błędy walidacji:</b><br>• Nr ISBN — duplikat w bazie<br>• Tytuł — pole wymagane<br>• Liczba stron — wartość musi być &gt; 0</div>
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nr ISBN <span class="req">*</span></label>
+                    <input class="input-error" value="978-83-283-3123-6">
+                    <span class="error-msg">⚠ Duplikat — ta książka już istnieje</span>
+                </div>
+                <div class="form-group" style="flex:2">
+                    <label>Tytuł <span class="req">*</span></label>
+                    <input class="input-error" value="">
+                    <span class="error-msg">⚠ Pole wymagane</span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Liczba stron <span class="req">*</span></label>
+                    <input class="input-error" value="-5">
+                    <span class="error-msg">⚠ Wartość musi być &gt; 0</span>
+                </div>
+                <div class="form-group"><label>Wydawnictwo</label><input value="Helion"></div>
+                <div class="form-group"><label>Data wydania</label><input type="date" value="2021-03-15"></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Anuluj</button>
+            <button type="button" class="btn btn-primary">✏️ Popraw dane</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== EKRAN 7: Potwierdzenie (Krok 7) ==================== -->
+<div id="ekran-potwierdzenie" class="container screen">
+    <div class="step-label"><b>Przepływ główny — Krok 7:</b> System wyświetla potwierdzenie operacji. <span style="float:right; opacity:0.8;">Reguły: SG-01, SG-02, SG-03, SG-05</span></div>
+
+    <div class="card">
+        <div class="card-body" style="text-align:center; padding:40px;">
+            <div style="font-size:48px; margin-bottom:12px;">✅</div>
+            <h2>Operacja zakończona pomyślnie</h2>
+            <p style="color:var(--gray); margin:8px 0 24px;">Zmiany zostały zapisane w katalogu bibliotecznym.</p>
+            <button type="button" class="btn btn-primary">🔍 Nowe wyszukiwanie</button>
+            <button type="button" class="btn btn-secondary" style="margin-left:8px;">➕ Dodaj kolejną</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nawigacja prototypu -->
+<nav class="proto-nav">
+    <b style="font-size:11px; color:var(--gray); margin-right:4px;">Ekrany:</b>
+    <a href="#ekran-szukaj">1. Szukaj</a>
+    <a href="#ekran-wyniki">2. Wyniki</a>
+    <a href="#ekran-szczegoly">2b. Szczegóły</a>
+    <a href="#ekran-dodaj">3–4. Dodaj</a>
+    <a href="#ekran-potwierdzenie">7. OK</a>
+    <span class="sep"></span>
+    <a href="#ekran-nowy-autor">A</a>
+    <a href="#ekran-dodaj-egz">B</a>
+    <a href="#ekran-edycja">C</a>
+    <a href="#ekran-wycofanie">D</a>
+    <a href="#ekran-blokada">E</a>
+    <a href="#ekran-walidacja">F</a>
+</nav>
+
+</body>
+</html>
